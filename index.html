@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduNav — Find Your College</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/nav.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+  <link rel="stylesheet" href="css/colleges.css"/>
+  <link rel="stylesheet" href="css/detail.css"/>
+  <link rel="stylesheet" href="css/compare.css"/>
+  <link rel="stylesheet" href="css/predictor.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <a class="nav-brand" href="#" onclick="showPage('home'); return false;">
+      <div class="nav-logo">E</div>
+      <span class="nav-name">Edu<span>Nav</span></span>
+    </a>
+    <div class="nav-links">
+      <button class="nav-link" onclick="showPage('colleges')">Colleges</button>
+      <button class="nav-link" onclick="showPage('predictor')">Predictor</button>
+      <button class="nav-link" onclick="showPage('compare')">Compare</button>
+      <button class="nav-compare-btn hidden" id="navCompareBtn" onclick="showPage('compare')">
+        ⚖ Compare <span class="cmp-count" id="navCompareCnt">0</span>
+      </button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+    <button class="nav-link" onclick="showPage('home'); toggleMobileMenu();">Home</button>
+    <button class="nav-link" onclick="showPage('colleges'); toggleMobileMenu();">Colleges</button>
+    <button class="nav-link" onclick="showPage('predictor'); toggleMobileMenu();">Predictor</button>
+    <button class="nav-link" onclick="showPage('compare'); toggleMobileMenu();">Compare</button>
+  </div>
+
+  <!-- PAGES -->
+  <div id="page-home"      class="page active"></div>
+  <div id="page-colleges"  class="page"></div>
+  <div id="page-detail"    class="page"></div>
+  <div id="page-compare"   class="page"></div>
+  <div id="page-predictor" class="page"></div>
+
+  <!-- FILTER DRAWER (mobile) -->
+  <div class="filter-overlay" id="filterOverlay" onclick="closeFilterDrawer()"></div>
+  <div class="filter-drawer" id="filterDrawer">
+    <div class="drawer-handle"></div>
+    <h3 class="drawer-title">Filters</h3>
+    <div class="drawer-section-label">Stream</div>
+    <div id="mobileStreamFilters" class="drawer-chips"></div>
+    <div class="drawer-section-label">Location</div>
+    <div id="mobileLocationFilters" class="drawer-chips"></div>
+    <button class="drawer-apply-btn" onclick="closeFilterDrawer(); filterColleges();">Apply Filters</button>
+  </div>
+
+  <!-- COMPARE TOAST -->
+  <div class="compare-toast" id="compareToast">
+    <span id="toastMsg">2 colleges added</span>
+    <button class="compare-toast-btn" onclick="showPage('compare')">Compare Now</button>
+    <span class="compare-toast-clear" onclick="clearCompare()">Clear</span>
+  </div>
+
+  <!-- JS -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/colleges.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/predictor.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

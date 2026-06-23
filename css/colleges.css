@@ -1,0 +1,48 @@
+/* ─── COLLEGE LIST LAYOUT ─── */
+.list-topbar {
+  background: white; border-bottom: 1px solid var(--slate-border);
+  padding: 16px 24px;
+}
+.list-topbar-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.list-search-wrap { position: relative; flex: 1; min-width: 200px; max-width: 400px; }
+.list-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--slate-mid); }
+.list-search-input {
+  width: 100%; padding: 10px 12px 10px 38px;
+  border: 1.5px solid var(--slate-border); border-radius: var(--radius-sm);
+  font-size: 14px; font-family: 'Inter', sans-serif;
+  outline: none; color: var(--text-primary); transition: border-color .15s;
+}
+.list-search-input:focus { border-color: var(--indigo); }
+
+.list-layout {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 24px; max-width: 1240px; margin: 0 auto; padding: 28px 24px;
+}
+.filters-sidebar { position: sticky; top: 84px; align-self: start; }
+
+.sort-bar {
+  display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 20px;
+}
+.sort-bar-left { font-size: 14px; color: var(--text-secondary); }
+.sort-bar-left strong { color: var(--text-primary); }
+.sort-select {
+  padding: 7px 12px; border: 1px solid var(--slate-border);
+  border-radius: var(--radius-sm); font-size: 13px;
+  font-family: 'Inter', sans-serif; color: var(--text-primary);
+  background: white; cursor: pointer; outline: none;
+}
+
+.college-grid { display: flex; flex-direction: column; gap: 16px; }
+
+.clear-filters-btn {
+  width: 100%; padding: 9px;
+  border: 1.5px solid var(--slate-border);
+  border-radius: var(--radius-sm); background: white;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  color: var(--text-secondary); transition: all .15s;
+}
+.clear-filters-btn:hover { border-color: var(--red); color: var(--red); }
